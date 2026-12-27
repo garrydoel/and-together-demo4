@@ -2205,3 +2205,33 @@
     transform: none !important;
   }
 }
+
+
+/* QA R1 fix: readable expanded &plan SVGs on mobile with zero page-level overflow */
+.d4-scroll-hint {
+  display: none;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--d4-gold);
+  margin: 0 0 10px;
+}
+.d4-exp-svg:focus-visible {
+  outline: 2px solid #D8DA9E;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .d4-scroll-hint {
+    display: block;
+  }
+  .d4-exp-svg {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px;
+    max-width: 100%;
+  }
+  .d4-exp-svg svg {
+    min-width: 680px;
+    width: 680px;
+    height: auto;
+  }
+}
